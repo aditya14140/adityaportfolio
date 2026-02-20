@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="description" content="Aditya Choudhary — Software Engineer, MERN Developer, B.Tech CSE CGPA 9.38"/>
+<title>Aditya Choudhary · Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="aaaa.css"/>
+</head>
+<body>
+
+<!-- GLOBAL BG -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ═══════ LOADER ═══════ -->
+<div id="loader">
+  <div class="ld-grid"></div>
+  <div class="ld-vignette"></div>
+
+  <div class="ld-center">
+    <div class="ld-orbit">
+      <div class="ld-ring ld-ring-a"></div>
+      <div class="ld-ring ld-ring-b"></div>
+      <div class="ld-ring ld-ring-c"></div>
+      <div class="ld-initials">
+        <span id="li-a">A</span><span id="li-c">C</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ld-bottom">
+    <div class="ld-log" id="ld-log">
+      <div class="ll" data-d="300">&gt; Initializing stack...</div>
+      <div class="ll" data-d="800">&gt; Loading developer profile...</div>
+      <div class="ll" data-d="1400">&gt; Verifying credentials...</div>
+      <div class="ll ll-ok" data-d="2000">&gt; ✓ Access granted</div>
+    </div>
+    <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
+    <div class="ld-pct" id="ld-pct">0%</div>
+  </div>
+
+  <div class="ld-corner ld-tl"></div>
+  <div class="ld-corner ld-tr"></div>
+  <div class="ld-corner ld-bl"></div>
+  <div class="ld-corner ld-br"></div>
+</div>
+
+<!-- ═══════ APP ═══════ -->
+<div id="app">
+
+  <!-- TOPBAR (desktop) -->
+  <header id="topbar">
+    <div class="tb-logo">AC<span class="tb-dot">·</span></div>
+    <nav class="tb-links" id="tb-links">
+      <a class="tbl active" data-sec="overview">Home</a>
+      <a class="tbl" data-sec="experience">Experience</a>
+      <a class="tbl" data-sec="projects">Projects</a>
+      <a class="tbl" data-sec="skills">Skills</a>
+      <a class="tbl" data-sec="education">Education</a>
+      <a class="tbl gesture-link" data-sec="handgesture">✋ Live</a>
+      <a class="tbl" data-sec="contact">Contact</a>
+    </nav>
+    <div class="tb-right">
+      <div class="tb-avail"><span class="dot-green"></span>Open to Work</div>
+      <button id="menu-btn" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div id="drawer-backdrop"></div>
+  <aside id="drawer">
+    <div class="dr-top">
+      <div class="dr-logo">AC</div>
+      <button id="dr-close">✕</button>
+    </div>
+    <nav class="dr-nav">
+      <a class="drn active" data-sec="overview">01 · Overview</a>
+      <a class="drn" data-sec="experience">02 · Experience</a>
+      <a class="drn" data-sec="projects">03 · Projects</a>
+      <a class="drn" data-sec="dustbin">04 · Smart Dustbin</a>
+      <a class="drn" data-sec="speed">05 · SPEED</a>
+      <a class="drn" data-sec="ecoreso">06 · Ecoreso</a>
+      <a class="drn" data-sec="skills">07 · Skills</a>
+      <a class="drn" data-sec="education">08 · Education</a>
+      <a class="drn" data-sec="certifications">09 · Certifications</a>
+      <a class="drn gesture-link" data-sec="handgesture">✋ Hand Gesture</a>
+      <a class="drn" data-sec="contact">Contact</a>
+    </nav>
+    <div class="dr-foot">CGPA 9.38 · B.Tech CSE 2025</div>
+  </aside>
+
+  <!-- SIDEBAR (desktop) -->
+  <nav id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-mono">AC</div>
+      <div>
+        <div class="sb-name">Aditya Choudhary</div>
+        <div class="sb-role">Software Engineer</div>
+        <div class="sb-avail"><span class="dot-green"></span>Open to Work</div>
+      </div>
+    </div>
+    <ul class="sb-nav" id="sb-nav">
+      <li class="sbn active" data-sec="overview"><span class="sn">01</span>Overview</li>
+      <li class="sbn" data-sec="experience"><span class="sn">02</span>Experience</li>
+      <li class="sbn" data-sec="projects"><span class="sn">03</span>Projects</li>
+      <li class="sbn" data-sec="dustbin"><span class="sn">04</span>Smart Dustbin</li>
+      <li class="sbn" data-sec="speed"><span class="sn">05</span>SPEED</li>
+      <li class="sbn" data-sec="ecoreso"><span class="sn">06</span>Ecoreso</li>
+      <li class="sbn" data-sec="skills"><span class="sn">07</span>Skills</li>
+      <li class="sbn" data-sec="education"><span class="sn">08</span>Education</li>
+      <li class="sbn" data-sec="certifications"><span class="sn">09</span>Certs</li>
+      <li class="sbn gesture-link" data-sec="handgesture"><span class="sn">✋</span>Gesture</li>
+      <li class="sbn" data-sec="contact"><span class="sn">10</span>Contact</li>
+    </ul>
+    <div class="sb-foot">
+      <span>CGPA <b>9.38</b></span>
+      <span>CSE <b>2025</b></span>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main id="main">
+
+    <!-- ══ OVERVIEW ══ -->
+    <section class="sec" id="overview">
+      <canvas class="sc" id="sc-overview"></canvas>
+      <div class="ov-wrap">
+        <div class="ov-left">
+          <div class="ov-badge"><span class="dot-green"></span>Software Engineer · IUI Solutions · CGPA 9.38</div>
+          <h1 class="ov-name">
+            <span class="on-a" id="on-aditya">Aditya</span>
+            <span class="on-b" id="on-choudhary">Choudhary</span>
+          </h1>
+          <div class="ov-typerow">
+            <span id="ov-type"></span><span class="type-cursor">|</span>
+          </div>
+          <p class="ov-bio">Software Engineer at <em>IUI Solutions</em> building healthcare tech — HealthDoc &amp; beyond. Full-stack MERN developer with hands-on experience across 4 companies spanning SQL analytics, edtech, freelance delivery &amp; healthcare products.</p>
+          <div class="ov-tags">
+            <span class="otag">MERN Stack</span>
+            <span class="otag">Machine Learning</span>
+            <span class="otag">Oops Knowledge</span>
+            <span class="otag">System Design</span>
+          </div>
+          <div class="ov-cta">
+            <button class="btn-primary" onclick="navigateTo('projects')">
+              View Projects <span class="btn-arr">→</span>
+            </button>
+            <button class="btn-outline" onclick="navigateTo('contact')">Get in Touch</button>
+          </div>
+        </div>
+        <div class="ov-right">
+          <div class="photo-wrap">
+            <div class="ph-rings">
+              <div class="ph-ring r1"></div>
+              <div class="ph-ring r2"></div>
+            </div>
+            <div class="ph-glow"></div>
+            <div class="ph-img-box">
+              <img src="aditya.png" alt="Aditya Choudhary" class="ph-img" id="ph-img"
+                   onerror="this.style.display='none';document.getElementById('ph-fallback').style.display='flex'"/>
+              <div class="ph-fallback" id="ph-fallback">
+                <div class="pf-mono">AC</div>
+                <div class="pf-tip">Place aditya.png here</div>
+              </div>
+            </div>
+            <div class="ph-tag">
+              <span class="dot-green"></span>Available Now
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-n" data-to="4" data-suf="+">0+</div>
+          <div class="stat-l">Companies</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-box">
+          <div class="stat-n" data-to="5" data-suf="+">0+</div>
+          <div class="stat-l">Major Projects</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-box">
+          <div class="stat-n" data-to="3" data-suf="">0</div>
+          <div class="stat-l">IIT Certifications</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat-box">
+          <div class="stat-n" data-to="9" data-suf=".38">0</div>
+          <div class="stat-l">CGPA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ EXPERIENCE ══ -->
+    <section class="sec" id="experience">
+      <canvas class="sc" id="sc-experience"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">02 / Experience</div>
+          <h2 class="sec-h">Professional<br/><em>Track Record</em></h2>
+        </div>
+
+        <!-- Timeline summary bar -->
+        <div class="exp-timeline-bar">
+          <div class="etb-item"><span class="etb-dot curr"></span><span>2026 · Present</span></div>
+          <div class="etb-line"></div>
+          <div class="etb-item"><span class="etb-dot"></span><span>Nov–Jan</span></div>
+          <div class="etb-line"></div>
+          <div class="etb-item"><span class="etb-dot"></span><span>May–Nov 2025</span></div>
+          <div class="etb-line"></div>
+          <div class="etb-item"><span class="etb-dot"></span><span>Oct 2024–Mar 2025</span></div>
+        </div>
+
+        <div class="exp-list">
+
+          <!-- ── 01: IUI Solutions ── -->
+          <div class="exp-row exp-feat">
+            <div class="er-left">
+              <div class="er-yr">2026</div>
+              <div class="er-line"></div>
+            </div>
+            <div class="er-body">
+              <div class="er-top">
+                <div>
+                  <div class="er-co">IUI Solutions Pvt. Ltd.</div>
+                  <div class="er-pos">Software Engineer</div>
+                </div>
+                <div class="er-dur">
+                  Jan 22, 2026 – Present
+                  <span class="er-badge curr">● Current</span>
+                </div>
+              </div>
+              <div class="er-grid">
+                <div>
+                  <div class="er-lbl">Scope</div>
+                  <p>Developing software solutions and full-stack applications, contributing to product development including <em>HealthDoc</em> and related healthcare technology solutions.</p>
+                </div>
+                <div>
+                  <div class="er-lbl">Focus</div>
+                  <p>Backend systems, scalable modern architecture, technical implementations across healthcare product suite.</p>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Full Stack</span>
+                <span class="pill">HealthDoc</span>
+                <span class="pill">Healthcare Tech</span>
+                <span class="pill">Scalable Architecture</span>
+                <span class="pill">Backend Systems</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 02: Freelance ── -->
+          <div class="exp-row">
+            <div class="er-left">
+              <div class="er-yr">2025</div>
+              <div class="er-line"></div>
+            </div>
+            <div class="er-body">
+              <div class="er-top">
+                <div>
+                  <div class="er-co">Freelance</div>
+                  <div class="er-pos">Software Developer</div>
+                </div>
+                <div class="er-dur">Nov 25, 2025 – Jan 18, 2026</div>
+              </div>
+              <div class="er-grid">
+                <div>
+                  <div class="er-lbl">Work</div>
+                  <p>Delivered end-to-end development projects for clients — backend development, database handling, and custom web application solutions.</p>
+                </div>
+                <div>
+                  <div class="er-lbl">Deliverables</div>
+                  <p>Built and deployed custom technical solutions from requirements to production, including server-side logic and integrations.</p>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Backend Dev</span>
+                <span class="pill">Databases</span>
+                <span class="pill">Web Apps</span>
+                <span class="pill">Client Projects</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 03: Xtelify ── -->
+          <div class="exp-row">
+            <div class="er-left">
+              <div class="er-yr">2025</div>
+              <div class="er-line"></div>
+            </div>
+            <div class="er-body">
+              <div class="er-top">
+                <div>
+                  <div class="er-co">Xtelify Limited</div>
+                  <div class="er-pos">Software Developer Intern <span class="er-x">— SQL Data Analytics &amp; Backend</span></div>
+                </div>
+                <div class="er-dur">May 21 – Nov 21, 2025</div>
+              </div>
+              <div class="er-grid">
+                <div>
+                  <div class="er-lbl">Core Work</div>
+                  <p>Backend development and database systems. Implemented SQL-based data analytics solutions with optimised queries and backend logic.</p>
+                </div>
+                <div>
+                  <div class="er-lbl">Impact</div>
+                  <p>Designed high-performance query structures and supported data-driven application workflows across production-scale systems.</p>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">SQL</span>
+                <span class="pill">Data Analytics</span>
+                <span class="pill">Backend Dev</span>
+                <span class="pill">Query Optimisation</span>
+                <span class="pill">REST APIs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 04: Twilearn ── -->
+          <div class="exp-row">
+            <div class="er-left">
+              <div class="er-yr">2024</div>
+              <div class="er-line short"></div>
+            </div>
+            <div class="er-body">
+              <div class="er-top">
+                <div>
+                  <div class="er-co">Twilearn Edutech Pvt. Ltd.</div>
+                  <div class="er-pos">Backend Developer Intern</div>
+                </div>
+                <div class="er-dur">Oct 2, 2024 – Mar 2, 2025</div>
+              </div>
+              <div class="er-grid">
+                <div>
+                  <div class="er-lbl">Scope</div>
+                  <p>Developed backend features and REST APIs, worked on server-side logic and application integration for an edtech platform.</p>
+                </div>
+                <div>
+                  <div class="er-lbl">Contribution</div>
+                  <p>Supported application performance and backend architecture. Contributed to feature delivery across the product lifecycle.</p>
+                </div>
+              </div>
+              <div class="pill-row">
+                <span class="pill">Node.js</span>
+                <span class="pill">REST APIs</span>
+                <span class="pill">Server-side Logic</span>
+                <span class="pill">Edtech</span>
+                <span class="pill">App Integration</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROJECTS ══ -->
+    <section class="sec" id="projects">
+      <canvas class="sc" id="sc-projects"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">03 / Projects</div>
+          <h2 class="sec-h">Engineering<br/><em>Work</em></h2>
+        </div>
+        <div class="proj-grid">
+
+          <div class="pj-card pj-feat">
+            <div class="pj-num">01</div>
+            <div class="pj-badge">Featured · MERN</div>
+            <h3 class="pj-title">Food Delivery Platform</h3>
+            <p class="pj-desc">Full-stack MERN app with JWT auth, menu browsing, real-time order tracking, and a separate admin dashboard. Two portals.</p>
+            <div class="pj-arch">
+              <span>React</span><span class="ar">→</span>
+              <span>Express API</span><span class="ar">→</span>
+              <span>MongoDB</span>
+            </div>
+            <div class="pj-foot">
+              <div class="pill-row"><span class="pill sm">MongoDB</span><span class="pill sm">Express</span><span class="pill sm">React</span><span class="pill sm">Node</span><span class="pill sm">Razorpay</span></div>
+              <div class="pj-links">
+                <a href="https://frontend-axgy.onrender.com/" target="_blank" class="pj-link">User ↗</a>
+                <a href="https://foodadmin-6ooe.onrender.com/" target="_blank" class="pj-link">Admin ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pj-card">
+            <div class="pj-num">02</div>
+            <h3 class="pj-title">Fake News Detector</h3>
+            <p class="pj-desc">ML pipeline with 90%+ accuracy. TF-IDF + Logistic Regression, deployed as Flask REST API with web scraping.</p>
+            <div class="pj-foot">
+              <div class="pill-row"><span class="pill sm">Python</span><span class="pill sm">Flask</span><span class="pill sm">Scikit-learn</span><span class="pill sm">NLP</span></div>
+              <div class="pj-links">
+                <a href="https://github.com/aditya14140/Fake_News_Detectore_AdityaChoudhary" target="_blank" class="pj-link">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pj-card">
+            <div class="pj-num">03</div>
+            <div class="pj-badge amber">Case Study</div>
+            <h3 class="pj-title">Smart Dustbin</h3>
+            <p class="pj-desc">Touchless waste management via ultrasonic sensor + Arduino servo. University major project.</p>
+            <div class="pj-foot">
+              <div class="pill-row"><span class="pill sm">Arduino</span><span class="pill sm">C++</span><span class="pill sm">IoT</span></div>
+              <div class="pj-links">
+                <button class="pj-link" onclick="navigateTo('dustbin')">Deep Dive →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pj-card">
+            <div class="pj-num">04</div>
+            <h3 class="pj-title">Ecoreso Platform</h3>
+            <p class="pj-desc">Sustainable resource exchange startup — eco-cert system connecting green vendors and consumers. IDP venture.</p>
+            <div class="pj-foot">
+              <div class="pill-row"><span class="pill sm">MERN</span><span class="pill sm">Cloud</span><span class="pill sm">REST API</span></div>
+              <div class="pj-links">
+                <button class="pj-link" onclick="navigateTo('ecoreso')">Details →</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SMART DUSTBIN ══ -->
+    <section class="sec" id="dustbin">
+      <canvas class="sc" id="sc-dustbin"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">04 / Case Study</div>
+          <h2 class="sec-h">Smart Dustbin</h2>
+          <p class="sec-sub">Touchless waste management · University major project</p>
+        </div>
+        <div class="flow-bar">
+          <div class="fb-node"><div class="fb-ico">📡</div><div class="fb-nm">HC-SR04</div><div class="fb-s">Detects proximity</div></div>
+          <div class="fb-arr">→</div>
+          <div class="fb-node"><div class="fb-ico">🔲</div><div class="fb-nm">Arduino</div><div class="fb-s">Processes signal</div></div>
+          <div class="fb-arr">→</div>
+          <div class="fb-node"><div class="fb-ico">⚙️</div><div class="fb-nm">Servo Motor</div><div class="fb-s">Activates mechanism</div></div>
+          <div class="fb-arr">→</div>
+          <div class="fb-node fb-active"><div class="fb-ico">✅</div><div class="fb-nm">Lid Opens</div><div class="fb-s">Touchless access</div></div>
+        </div>
+        <div class="info-grid">
+          <div class="ig-card"><div class="ig-t">Problem</div><p>Traditional bins require contact, spreading germs. No full-bin detection for smart infrastructure.</p></div>
+          <div class="ig-card"><div class="ig-t">Solution</div><p>HC-SR04 + Arduino creates zero-contact system. Hand detected ≤15cm → servo opens lid for 3s.</p></div>
+          <div class="ig-card"><div class="ig-t">Results</div><p>100% reliable response at target range. Applicable to hospitals, smart cities. Presented at showcase.</p></div>
+          <div class="ig-card"><div class="ig-t">Stack</div><div class="chip-row"><span class="chip">Arduino Uno</span><span class="chip">HC-SR04</span><span class="chip">SG90 Servo</span><span class="chip">C++</span></div></div>
+        </div>
+        <div class="code-block">
+          <div class="cb-bar"><span class="cbd r"></span><span class="cbd y"></span><span class="cbd g"></span><span class="cb-file">smart_dustbin.ino</span></div>
+          <pre class="cb-code"><span class="kw">#include</span> &lt;Servo.h&gt;
+Servo lidServo;
+<span class="kw">const int</span> trig=9, echo=10, threshold=15;
+
+<span class="kw">long</span> getDistance() {
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  <span class="kw">return</span> pulseIn(echo, HIGH) * 0.034 / 2;
+}
+
+<span class="kw">void</span> loop() {
+  <span class="kw">if</span> (getDistance() &lt;= threshold) {
+    lidServo.write(90); <span class="cm">// Open lid</span>
+    delay(3000);
+    lidServo.write(0);  <span class="cm">// Close lid</span>
+  }
+}</pre>
+        </div>
+        <div class="act-row">
+          <a href="#" class="btn-primary">View Presentation</a>
+          <a href="#" class="btn-outline">Download PPT</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SPEED ══ -->
+    <section class="sec" id="speed">
+      <canvas class="sc" id="sc-speed"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">05 / Academic</div>
+          <h2 class="sec-h">SPEED<br/><em>Project</em></h2>
+        </div>
+        <div class="hero-blurb">
+          <div class="hb-badge">Engineering Initiative</div>
+          <div class="hb-status amber">In Progress</div>
+          <p>Systematic engineering project applying end-to-end problem-solving from requirements analysis to prototype delivery.</p>
+        </div>
+        <div class="four-grid">
+          <div class="fg"><div class="fg-t">Objective</div><p>Apply systems engineering methodology. Integrate hardware, software, and process design into a unified deliverable.</p></div>
+          <div class="fg"><div class="fg-t">Approach</div><p>Phase-based execution: requirements → design → prototype → test → documentation. Full engineering lifecycle.</p></div>
+          <div class="fg"><div class="fg-t">Skills Developed</div><p>System architecture, embedded programming, iterative design, technical documentation, cross-functional communication.</p></div>
+          <div class="fg"><div class="fg-t">Outcome</div><p>Delivered working prototype under university supervision. Documentation submitted to faculty panel for assessment.</p></div>
+        </div>
+        <div class="chip-row"><span class="chip">Embedded C++</span><span class="chip">Arduino</span><span class="chip">Circuit Design</span><span class="chip">Systems Thinking</span><span class="chip">Documentation</span></div>
+      </div>
+    </section>
+
+    <!-- ══ ECORESO ══ -->
+    <section class="sec" id="ecoreso">
+      <canvas class="sc" id="sc-ecoreso"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">06 / Startup</div>
+          <h2 class="sec-h">Ecoreso<br/><em>Platform</em></h2>
+        </div>
+        <div class="hero-blurb">
+          <div class="hb-badge">IDP Programme · Startup</div>
+          <div class="hb-status green">Prototype Stage</div>
+          <p>Sustainable resource exchange connecting eco-conscious consumers with verified green vendors.</p>
+        </div>
+        <div class="four-grid">
+          <div class="fg"><div class="fg-t">Problem</div><p>No centralized platform for sustainable product discovery. Consumers struggle to verify eco-credentials of vendors.</p></div>
+          <div class="fg"><div class="fg-t">Market</div><p>Eco-conscious consumers, sustainable brands, B2B green procurement teams in India's emerging sustainability market.</p></div>
+          <div class="fg"><div class="fg-t">Architecture</div><p>MERN platform with vendor listings, eco-cert badges, consumer search, and admin verification dashboard.</p></div>
+          <div class="fg"><div class="fg-t">My Role</div><p>Co-founder + full-stack developer. Backend API, database schema, frontend UI, and cloud deployment infrastructure.</p></div>
+        </div>
+        <div class="chip-row"><span class="chip">MongoDB</span><span class="chip">Express.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Cloud Storage</span><span class="chip">REST API</span></div>
+      </div>
+    </section>
+
+    <!-- ══ SKILLS ══ -->
+    <section class="sec" id="skills">
+      <canvas class="sc" id="sc-skills"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">07 / Skills</div>
+          <h2 class="sec-h">Technical<br/><em>Arsenal</em></h2>
+        </div>
+        <div class="skills-grid">
+          <div class="sk-grp">
+            <div class="sk-gh">Frontend</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="Food Delivery, Ecoreso">HTML5</span>
+              <span class="sk-chip" data-proj="Food Delivery, Ecoreso">CSS3</span>
+              <span class="sk-chip" data-proj="Food Delivery, Ecoreso">JavaScript ES6+</span>
+              <span class="sk-chip" data-proj="Food Delivery, Ecoreso">React.js</span>
+              <span class="sk-chip" data-proj="All Web Projects">Responsive Design</span>
+            </div>
+          </div>
+          <div class="sk-grp">
+            <div class="sk-gh">Backend</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="Food Delivery, IUI Solutions">Node.js</span>
+              <span class="sk-chip" data-proj="Food Delivery, IUI Solutions">Express.js</span>
+              <span class="sk-chip" data-proj="Fake News Detector">Flask</span>
+              <span class="sk-chip" data-proj="Food Delivery">JWT Auth</span>
+              <span class="sk-chip" data-proj="All Projects">REST APIs</span>
+            </div>
+          </div>
+          <div class="sk-grp">
+            <div class="sk-gh">Database</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="Food Delivery, Ecoreso">MongoDB</span>
+              <span class="sk-chip" data-proj="Xtelify Internship">SQL</span>
+              <span class="sk-chip" data-proj="Ecoreso">Mongoose ODM</span>
+            </div>
+          </div>
+          <div class="sk-grp">
+            <div class="sk-gh">Languages</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="DSA, Backend">Java</span>
+              <span class="sk-chip" data-proj="Fake News Detector">Python</span>
+              <span class="sk-chip" data-proj="Smart Dustbin">C++ / Arduino</span>
+              <span class="sk-chip" data-proj="All Projects">JavaScript</span>
+            </div>
+          </div>
+          <div class="sk-grp">
+            <div class="sk-gh">ML / Data</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="Fake News Detector">Scikit-learn</span>
+              <span class="sk-chip" data-proj="Fake News Detector">TF-IDF / NLP</span>
+              <span class="sk-chip" data-proj="Fake News Detector">Logistic Regression</span>
+              <span class="sk-chip" data-proj="Fake News Detector">Pandas / NumPy</span>
+            </div>
+          </div>
+          <div class="sk-grp">
+            <div class="sk-gh">Tools</div>
+            <div class="sk-chips">
+              <span class="sk-chip" data-proj="All Projects">Git / GitHub</span>
+              <span class="sk-chip" data-proj="Smart Dustbin">Arduino IDE</span>
+              <span class="sk-chip" data-proj="Xtelify">Postman</span>
+              <span class="sk-chip" data-proj="All Projects">VS Code</span>
+            </div>
+          </div>
+        </div>
+        <div class="sk-tip" id="sk-tip"></div>
+      </div>
+    </section>
+
+    <!-- ══ EDUCATION ══ -->
+    <section class="sec" id="education">
+      <canvas class="sc" id="sc-education"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">08 / Education</div>
+          <h2 class="sec-h">Academic<br/><em>Journey</em></h2>
+        </div>
+        <div class="edu-list">
+          <div class="edu-row" data-edu>
+            <div class="edu-yr">2021–25</div>
+            <div class="edu-dot"></div>
+            <div class="edu-card">
+              <div class="edu-inst">GD Goenka University</div>
+              <div class="edu-deg">B.Tech — Computer Engineering</div>
+              <div class="edu-score gold">CGPA 9.38</div>
+              <p class="edu-note">Systems engineering, ML, MERN stack, IoT. Smart Dustbin as major project. Tech innovation cell member.</p>
+            </div>
+          </div>
+          <div class="edu-row" data-edu>
+            <div class="edu-yr">2020–21</div>
+            <div class="edu-dot"></div>
+            <div class="edu-card">
+              <div class="edu-inst">CBSE — Class XII</div>
+              <div class="edu-deg">Science Stream (PCM + CS)</div>
+              <div class="edu-score">71.6%</div>
+              <p class="edu-note">Senior secondary with Science and Computer Science grounding for engineering studies.</p>
+            </div>
+          </div>
+          <div class="edu-row" data-edu>
+            <div class="edu-yr">2018–19</div>
+            <div class="edu-dot"></div>
+            <div class="edu-card">
+              <div class="edu-inst">CBSE — Class X</div>
+              <div class="edu-deg">Secondary School Certificate</div>
+              <div class="edu-score gold">93%</div>
+              <p class="edu-note">Distinction. Developed early interest in computers and logical problem solving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CERTIFICATIONS ══ -->
+    <section class="sec" id="certifications">
+      <canvas class="sc" id="sc-certs"></canvas>
+      <div class="sec-in">
+        <div class="sec-hd">
+          <div class="sec-tag">09 / Credentials</div>
+          <h2 class="sec-h">IIT<br/><em>Certifications</em></h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card" onclick="openCert('Data Mining','IIT Kharagpur','90%','2023')">
+            <div class="cert-inst">IIT Kharagpur</div>
+            <h3 class="cert-nm">Data Mining</h3>
+            <div class="cert-mr"><span class="cert-sc">90%</span><span class="cert-yr">2023</span></div>
+            <div class="cert-hover">Preview →</div>
+          </div>
+          <div class="cert-card" onclick="openCert('Privacy & Security in Online Social Media','IIT Hyderabad','Certified','2023')">
+            <div class="cert-inst">IIT Hyderabad</div>
+            <h3 class="cert-nm">Privacy &amp; Security in Online Social Media</h3>
+            <div class="cert-mr"><span class="cert-sc">Certified</span><span class="cert-yr">2023</span></div>
+            <div class="cert-hover">Preview →</div>
+          </div>
+          <div class="cert-card" onclick="openCert('Principles of Management','IIT Roorkee','Certified','2022')">
+            <div class="cert-inst">IIT Roorkee</div>
+            <h3 class="cert-nm">Principles of Management</h3>
+            <div class="cert-mr"><span class="cert-sc">Certified</span><span class="cert-yr">2022</span></div>
+            <div class="cert-hover">Preview →</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ HAND GESTURE ══ -->
+    <section class="sec" id="handgesture">
+
+      <!-- Background particle canvas -->
+      <canvas id="g-canvas"></canvas>
+
+      <!-- Swipe trail canvas (above particles) -->
+      <canvas id="g-swipe-trail"></canvas>
+
+      <!-- Webcam feed -->
+      <video id="g-video" playsinline muted autoplay></video>
+      <canvas id="g-overlay"></canvas>
+
+      <!-- ══ GESTURE HUD — top bar (shown when camera active) ══ -->
+      <div id="g-hud" class="g-hud hidden">
+        <div class="ghud-gestures">
+          <div class="ghud-g active" id="hg-fist">✊<span>Form Name</span></div>
+          <div class="ghud-g" id="hg-peace">✌️<span>Projects</span></div>
+          <div class="ghud-g" id="hg-open">🖐️<span>Scatter</span></div>
+          <div class="ghud-g" id="hg-point">☝️<span>Freeze</span></div>
+          <div class="ghud-g" id="hg-swipe">👋<span>Swipe→</span></div>
+        </div>
+        <div class="ghud-stat">
+          <span class="g-dot green" id="ghud-dot"></span>
+          <span id="ghud-status">Tracking…</span>
+        </div>
+      </div>
+
+      <!-- ══ PROJECT DECK (overlaid on canvas) ══ -->
+      <div id="proj-deck" class="proj-deck hidden">
+
+        <!-- Swipe hint ribbon -->
+        <div class="deck-ribbon" id="deck-ribbon">
+          <span>✌️ Peace = close</span>
+          <span>·</span>
+          <span>👋 Swipe ← → to browse</span>
+        </div>
+
+        <!-- Cards -->
+        <div class="deck-stage" id="deck-stage">
+
+          <div class="gp-card" data-idx="0">
+            <div class="gpc-accent" style="--cc:#00d4ff"></div>
+            <div class="gpc-inner">
+              <div class="gpc-header">
+                <span class="gpc-badge cyan">⭐ Featured · MERN</span>
+                <span class="gpc-num">01 / 04</span>
+              </div>
+              <h3 class="gpc-title">Food Delivery<br/>Platform</h3>
+              <p class="gpc-desc">Full-stack MERN app — JWT auth, Razorpay payments, real-time order tracking. Two portals: user-facing app and admin dashboard.</p>
+              <div class="gpc-tech">
+                <span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Razorpay</span><span>JWT</span>
+              </div>
+              <div class="gpc-links">
+                <a href="https://food-delivery-user.vercel.app" target="_blank" rel="noopener" class="gpc-btn primary">🌐 User App ↗</a>
+                <a href="https://food-delivery-admin.vercel.app" target="_blank" rel="noopener" class="gpc-btn admin">⚙️ Admin Panel ↗</a>
+                <a href="https://github.com/aditya-choudhary/food-delivery" target="_blank" rel="noopener" class="gpc-btn ghost">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gp-card" data-idx="1">
+            <div class="gpc-accent" style="--cc:#f5a623"></div>
+            <div class="gpc-inner">
+              <div class="gpc-header">
+                <span class="gpc-badge amber">🤖 Machine Learning</span>
+                <span class="gpc-num">02 / 04</span>
+              </div>
+              <h3 class="gpc-title">Fake News<br/>Detector</h3>
+              <p class="gpc-desc">ML pipeline achieving 90%+ accuracy. TF-IDF vectorisation + Logistic Regression deployed as Flask REST API with news scraping.</p>
+              <div class="gpc-tech">
+                <span>Python</span><span>Flask</span><span>Scikit-learn</span><span>TF-IDF</span><span>NLP</span>
+              </div>
+              <div class="gpc-links">
+                <a href="https://fake-news-detector.vercel.app" target="_blank" rel="noopener" class="gpc-btn primary">🌐 Live Demo ↗</a>
+                <a href="https://github.com/aditya-choudhary/fake-news-detector" target="_blank" rel="noopener" class="gpc-btn ghost">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="gp-card" data-idx="2">
+            <div class="gpc-accent" style="--cc:#c084fc"></div>
+            <div class="gpc-inner">
+              <div class="gpc-header">
+                <span class="gpc-badge purple">🔩 IoT · Hardware</span>
+                <span class="gpc-num">03 / 04</span>
+              </div>
+              <h3 class="gpc-title">Smart<br/>Dustbin</h3>
+              <p class="gpc-desc">Touchless waste management via HC-SR04 ultrasonic sensor + Arduino servo. Zero-contact lid opens on hand proximity. University major project.</p>
+              <div class="gpc-tech">
+                <span>Arduino</span><span>C++</span><span>HC-SR04</span><span>SG90 Servo</span>
+              </div>
+              <div class="gpc-links">
+                <a href="#" target="_blank" class="gpc-btn primary">📊 Presentation ↗</a>
+                <button class="gpc-btn ghost" onclick="hideDeck();navigateTo('dustbin')">Deep Dive →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gp-card" data-idx="3">
+            <div class="gpc-accent" style="--cc:#22d472"></div>
+            <div class="gpc-inner">
+              <div class="gpc-header">
+                <span class="gpc-badge green">🌱 Startup · IDP</span>
+                <span class="gpc-num">04 / 04</span>
+              </div>
+              <h3 class="gpc-title">Ecoreso<br/>Platform</h3>
+              <p class="gpc-desc">Sustainable resource exchange startup — eco-certification connecting green vendors and consumers. Co-founder + full-stack developer.</p>
+              <div class="gpc-tech">
+                <span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>Cloud</span>
+              </div>
+              <div class="gpc-links">
+                <a href="https://ecoreso.vercel.app" target="_blank" rel="noopener" class="gpc-btn primary">🌐 Live Demo ↗</a>
+                <a href="https://github.com/aditya-choudhary/ecoreso" target="_blank" rel="noopener" class="gpc-btn ghost">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /deck-stage -->
+
+        <!-- Dot nav + arrows -->
+        <div class="deck-nav">
+          <button class="deck-arr" onclick="deckStep(-1)" aria-label="Previous">‹</button>
+          <div class="deck-dots">
+            <span class="dd active" data-i="0" onclick="deckGoto(0)"></span>
+            <span class="dd" data-i="1" onclick="deckGoto(1)"></span>
+            <span class="dd" data-i="2" onclick="deckGoto(2)"></span>
+            <span class="dd" data-i="3" onclick="deckGoto(3)"></span>
+          </div>
+          <button class="deck-arr" onclick="deckStep(1)" aria-label="Next">›</button>
+        </div>
+
+        <!-- Close button -->
+        <button class="deck-close" onclick="hideDeck()">✕</button>
+
+      </div><!-- /proj-deck -->
+
+      <!-- ══ MAIN UI PANEL (fades away on camera active) ══ -->
+      <div class="g-ui" id="g-ui-panel">
+
+        <!-- Title -->
+        <div class="g-ui-head">
+          <div class="sec-tag" style="color:var(--c);margin-bottom:8px">✋ Interactive Experience</div>
+          <h2 class="g-ttl">Gesture<br/><em>Control</em></h2>
+          <p class="g-sub">Control particles with your hands — or <strong>swipe</strong> to browse live projects.</p>
+        </div>
+
+        <!-- Gesture legend chips (desktop) -->
+        <div class="g-chips" id="g-chips">
+          <div class="g-chip">✊ <span>Form Name</span></div>
+          <div class="g-chip active-chip">✌️ <span>Open Projects</span></div>
+          <div class="g-chip">🖐️ <span>Scatter</span></div>
+          <div class="g-chip">☝️ <span>Freeze</span></div>
+          <div class="g-chip">👋→ <span>Next Project</span></div>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="g-actions">
+          <button class="g-cam-btn" id="g-btn-cam">
+            <span class="gcb-icon">📷</span>
+            <span class="gcb-text">Enable Camera</span>
+            <span class="gcb-sub">Unlock all gestures</span>
+          </button>
+          <div class="g-btn-row">
+            <button class="btn-outline" id="g-btn-projects">📂 Projects</button>
+            <button class="btn-outline" id="g-btn-text">Form Name</button>
+          </div>
+          <div class="g-btn-row">
+            <button class="btn-outline" id="g-btn-scatter">Scatter</button>
+            <button class="btn-outline" id="g-btn-float">Float</button>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="g-stat-bar" id="g-stat-bar">
+          <span class="g-dot" id="g-dot"></span>
+          <span id="g-status">Move mouse · drag to swipe · or enable camera</span>
+        </div>
+
+      </div><!-- /g-ui-panel -->
+
+      <!-- ══ MOBILE BOTTOM CONTROLS (always visible on mobile) ══ -->
+      <div class="g-mobile-bar" id="g-mobile-bar">
+        <button class="gmb-btn" id="gm-btn-cam">📷</button>
+        <button class="gmb-btn" id="gm-btn-proj">📂</button>
+        <button class="gmb-btn" id="gm-btn-text">✊</button>
+        <button class="gmb-btn" id="gm-btn-scatter">💥</button>
+        <button class="gmb-btn" id="gm-btn-float">🌊</button>
+        <div class="gmb-status">
+          <span class="g-dot" id="gm-dot"></span>
+          <span id="gm-status">tap to interact</span>
+        </div>
+      </div>
+
+      <!-- ══ GESTURE TOAST (brief feedback bubble) ══ -->
+      <div id="g-toast" class="g-toast"></div>
+
+    </section>
+
+    <!-- ══ CONTACT ══ -->
+    <section class="sec" id="contact">
+      <canvas class="sc" id="sc-contact"></canvas>
+      <div class="sec-in">
+        <div class="ct-wrap">
+          <div class="ct-left">
+            <div class="sec-tag">10 / Contact</div>
+            <h2 class="ct-h">Let's build<br/>something<br/><em>meaningful.</em></h2>
+            <p class="ct-note">Open to full-time roles, internship extensions, freelance, or just a great tech conversation.</p>
+            <a href="resume.pdf" class="btn-primary" download style="display:inline-flex;align-items:center;gap:8px;margin-top:24px">⬇ Download Resume</a>
+          </div>
+          <div class="ct-right">
+            <a href="mailto:adityachoudhary@email.com" class="ct-link">
+              <div class="ctl-ico">✉</div>
+              <div class="ctl-body"><div class="ctl-lbl">Email</div><div class="ctl-val">adityachoudhary@email.com</div></div>
+              <div class="ctl-arr">↗</div>
+            </a>
+            <a href="https://github.com/aditya-choudhary" target="_blank" rel="noopener" class="ct-link">
+              <div class="ctl-ico">⌥</div>
+              <div class="ctl-body"><div class="ctl-lbl">GitHub</div><div class="ctl-val">github.com/aditya-choudhary</div></div>
+              <div class="ctl-arr">↗</div>
+            </a>
+            <a href="https://linkedin.com/in/aditya-choudhary" target="_blank" rel="noopener" class="ct-link">
+              <div class="ctl-ico">in</div>
+              <div class="ctl-body"><div class="ctl-lbl">LinkedIn</div><div class="ctl-val">linkedin.com/in/aditya-choudhary</div></div>
+              <div class="ctl-arr">↗</div>
+            </a>
+            <a href="tel:+91XXXXXXXXXX" class="ct-link">
+              <div class="ctl-ico">☏</div>
+              <div class="ctl-body"><div class="ctl-lbl">Phone</div><div class="ctl-val">+91 XXXXX XXXXX</div></div>
+              <div class="ctl-arr">↗</div>
+            </a>
+          </div>
+        </div>
+        <div class="ct-foot">
+          <span>Aditya Choudhary © 2026</span>
+          <span>Software Engineer · IUI Solutions · B.Tech CSE 9.38 CGPA</span>
+          <span>Built with Three.js + Canvas</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div><!-- /app -->
+
+<!-- CERT MODAL -->
+<div id="cert-modal" onclick="closeCert()">
+  <div class="cm-box" onclick="event.stopPropagation()">
+    <button class="cm-x" onclick="closeCert()">✕</button>
+    <div class="cm-inst" id="cm-inst"></div>
+    <h3 class="cm-ttl" id="cm-ttl"></h3>
+    <div class="cm-metas">
+      <div class="cm-meta"><span>Score</span><strong id="cm-score"></strong></div>
+      <div class="cm-meta"><span>Year</span><strong id="cm-yr"></strong></div>
+      <div class="cm-meta"><span>Platform</span><strong>NPTEL/SWAYAM</strong></div>
+    </div>
+    <div class="cm-vis">
+      <div class="cm-cert">
+        <div class="cm-icon">🎓</div>
+        <div class="cm-cert-text">Certificate of Completion</div>
+        <div class="cm-cert-name">Aditya Choudhary</div>
+        <div class="cm-cert-course" id="cm-course"></div>
+      </div>
+    </div>
+    <a href="#" class="btn-primary" style="display:block;text-align:center;margin-top:20px">Verify Certificate ↗</a>
+  </div>
+</div>
+
+<script src="aaaa.js"></script>
+</body>
+</html>
